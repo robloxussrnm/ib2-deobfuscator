@@ -1,0 +1,25 @@
+[package]
+name = "bot"
+version = "1.0.0"
+edition = "2021"
+
+[features]
+# only for tests: talk to a local stand-in for Discord
+fake = []
+
+[dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "fs", "io-util"] }
+
+[target.'cfg(windows)'.dependencies]
+serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "model", "cache", "native_tls_backend"] }
+
+[target.'cfg(not(windows))'.dependencies]
+serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "model", "cache", "rustls_backend"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
